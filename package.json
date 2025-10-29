@@ -1,0 +1,45 @@
+{
+	"name": "innowise-vanilla-js-simple-calculator",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"start": "webpack serve --config webpack.dev.js",
+		"build": "webpack --config webpack.prod.js",
+		"lint": "eslint .",
+		"lint:fix": "eslint --fix .",
+		"format": "prettier --check .",
+		"format:fix": "prettier --write .",
+		"prepare": "husky install"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "module",
+	"devDependencies": {
+		"@babel/core": "^7.28.5",
+		"@babel/preset-env": "^7.28.5",
+		"@commitlint/cli": "^20.1.0",
+		"@commitlint/config-conventional": "^20.0.0",
+		"@eslint/js": "^9.38.0",
+		"babel-loader": "^10.0.0",
+		"clean-webpack-plugin": "^4.0.0",
+		"css-loader": "^7.1.2",
+		"eslint": "^9.38.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-prettier": "^5.5.4",
+		"html-webpack-plugin": "^5.6.4",
+		"husky": "^9.1.7",
+		"lint-staged": "^16.2.6",
+		"mini-css-extract-plugin": "^2.9.4",
+		"prettier": "^3.6.2",
+		"style-loader": "^4.0.0",
+		"webpack": "^5.102.1",
+		"webpack-cli": "^6.0.1",
+		"webpack-dev-server": "^5.2.2"
+	},
+	"dependencies": {
+		"css-minimizer-webpack-plugin": "^7.0.2"
+	}
+}
