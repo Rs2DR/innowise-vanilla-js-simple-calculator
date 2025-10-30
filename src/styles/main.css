@@ -1,0 +1,56 @@
+:root {
+	--bg-operation-button-color: rgb(255, 159, 10);
+	--bg-function-button-color: rgb(100, 100, 100);
+	--bg-key-button-color: rgb(125, 125, 125);
+	--bg-calculator-color: rgb(83, 83, 83);
+	--text-color: rgb(255, 255, 255);
+	--text-muted-color: rgb(255, 255, 255, 0.4);
+	--border-color: rgb(82, 82, 82);
+}
+
+html {
+	font-size: 28px;
+	line-height: 1.15;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	height: 100vh;
+	font-family: 'Roboto';
+}
+
+main {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100%;
+	width: 100%;
+}
+
+button,
+input,
+textarea {
+	font-family: inherit;
+	font-size: 100%;
+	line-height: 1.15;
+	margin: 0;
+}
+
+button,
+select {
+	text-transform: none;
+}
+
+button {
+	background-color: transparent;
+	border: none;
+	padding: 0;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}

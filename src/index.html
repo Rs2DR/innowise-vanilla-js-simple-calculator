@@ -3,7 +3,93 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Innowise simple calculator</title>
+		<title>Innowise Simple Calculator</title>
 	</head>
-	<body></body>
+	<body>
+		<main>
+			<section class="calculator">
+				<div class="calculator__menu">
+					<button
+						class="calculator__menu-button calculator__menu-button--red"
+					></button>
+					<button
+						class="calculator__menu-button calculator__menu-button--yellow"
+					></button>
+					<button
+						class="calculator__menu-button calculator__menu-button--green"
+					></button>
+				</div>
+				<div class="calculator__display">
+					<div class="calculator__expression">9+1-0</div>
+					<div class="calculator__result">0</div>
+				</div>
+				<div class="calculator__body">
+					<button
+						class="calculator__button calculator__button--function"
+						data-action="clear"
+					>
+						AC
+					</button>
+					<button
+						class="calculator__button calculator__button--function"
+						data-action="sign"
+					>
+						&#177;
+					</button>
+					<button
+						class="calculator__button calculator__button--function"
+						data-action="percent"
+					>
+						%
+					</button>
+					<button
+						class="calculator__button calculator__button--operator"
+						data-operator="/"
+					>
+						&#247;
+					</button>
+					<button class="calculator__button" data-value="9">9</button>
+					<button class="calculator__button" data-value="8">8</button>
+					<button class="calculator__button" data-value="7">7</button>
+					<button
+						class="calculator__button calculator__button--operator"
+						data-operator="*"
+					>
+						&#215;
+					</button>
+					<button class="calculator__button" data-value="6">6</button>
+					<button class="calculator__button" data-value="5">5</button>
+					<button class="calculator__button" data-value="4">4</button>
+					<button
+						class="calculator__button calculator__button--operator"
+						data-operator="-"
+					>
+						-
+					</button>
+					<button class="calculator__button" data-value="3">3</button>
+					<button class="calculator__button" data-value="2">2</button>
+					<button class="calculator__button" data-value="1">1</button>
+					<button
+						class="calculator__button calculator__button--operator"
+						data-operator="+"
+					>
+						+
+					</button>
+					<button
+						class="calculator__button calculator__button--zero"
+						data-value="0"
+					>
+						0
+					</button>
+					<button class="calculator__button" data-value=",">,</button>
+					<button
+						class="calculator__button calculator__button--operator calculator__button--equal"
+						data-operator="="
+					>
+						=
+					</button>
+				</div>
+			</section>
+		</main>
+	</body>
 </html>
