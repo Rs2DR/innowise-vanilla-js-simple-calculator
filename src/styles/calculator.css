@@ -1,0 +1,12 @@
+.calculator {
+	border-radius: 10px;
+	outline: 1px solid var(--border-color);
+	background-color: var(--bg-calculator-color);
+}
+
+.calculator__body {
+	display: grid;
+	gap: 1px;
+	grid-template-columns: repeat(4, auto);
+	grid-template-rows: repeat(5, auto);
+}

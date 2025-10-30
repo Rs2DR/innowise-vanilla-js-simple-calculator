@@ -1,0 +1,35 @@
+.calculator__button {
+	width: 3rem;
+	height: 3rem;
+	font-size: 1.2rem;
+	cursor: pointer;
+	background-color: var(--bg-key-button-color);
+	color: var(--text-color);
+	transition: all 0.2s ease;
+}
+
+.calculator__button:hover {
+	opacity: 0.85;
+}
+
+.calculator__button:active {
+	opacity: 0.95;
+}
+
+.calculator__button--function {
+	background-color: var(--bg-function-button-color);
+}
+
+.calculator__button--operator {
+	background-color: var(--bg-operation-button-color);
+}
+
+.calculator__button--zero {
+	width: 100%;
+	border-bottom-left-radius: 10px;
+	grid-column: 1/3;
+}
+
+.calculator__button--equal {
+	border-bottom-right-radius: 10px;
+}
