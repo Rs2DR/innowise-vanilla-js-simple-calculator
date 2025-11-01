@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import eslintPrettierPlugin from 'eslint-plugin-prettier';
+import * as regexpPlugin from 'eslint-plugin-regexp';
 import { defineConfig } from 'eslint/config';
 import globals from 'globals';
 
@@ -39,4 +40,5 @@ export default defineConfig([
 			],
 		},
 	},
+	regexpPlugin.configs['flat/recommended'],
 ]);
