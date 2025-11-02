@@ -1,0 +1,24 @@
+.calculator {
+	position: relative;
+	border-radius: 10px;
+	border: 1px solid var(--border-color);
+	background-color: var(--bg-calculator-color);
+}
+
+.calculator__body {
+	display: grid;
+	gap: 1px;
+	grid-template-columns: repeat(4, auto);
+	grid-template-rows: repeat(5, auto);
+}
+
+.calculator__overlay {
+	position: absolute;
+	background: rgb(255, 255, 255, 0.6);
+	width: 100%;
+	height: 100%;
+	left: 0;
+	top: 0;
+	z-index: 1000;
+	border-radius: 10px;
+}

@@ -40,7 +40,7 @@ export class Calculator {
 		const indexOfLastToken = tokens.length - 1;
 		const lastToken = tokens[indexOfLastToken];
 
-		if (!lastToken || isNaN(lastToken.replace(/[()%]/g, ''))) return;
+		if (!lastToken || isNaN(lastToken.replace(/[()]/g, ''))) return;
 
 		if (lastToken.startsWith('(-') && lastToken.endsWith(')')) {
 			tokens[indexOfLastToken] = lastToken.slice(2, -1);

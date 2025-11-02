@@ -33,7 +33,9 @@ document.querySelectorAll('.calculator__button').forEach(btn => {
 
 		displayExp.textContent = calc.prevExpression;
 		displayRes.textContent = calc.displayExpression;
-		console.log(clearBtn.textContent);
+
+		displayRes.scrollLeft = displayRes.scrollWidth;
+		displayExp.scrollLeft = displayExp.scrollWidth;
 
 		if (calc.displayExpression !== '0' || calc.prevExpression) {
 			clearBtn.textContent = 'C';

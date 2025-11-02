@@ -12,12 +12,6 @@
 					<button
 						class="calculator__menu-button calculator__menu-button--red"
 					></button>
-					<button
-						class="calculator__menu-button calculator__menu-button--yellow"
-					></button>
-					<button
-						class="calculator__menu-button calculator__menu-button--green"
-					></button>
 				</div>
 				<div class="calculator__display">
 					<div class="calculator__expression"></div>
@@ -88,6 +82,38 @@
 					>
 						=
 					</button>
+				</div>
+				<div class="calculator__overlay">
+					<div class="calculator__drawer">
+						<div class="calculator__drawer-handle"></div>
+						<section class="calculator__settings">
+							<h2 class="calculator__settings-title">Настройки темы</h2>
+							<ul class="calculator__themes-list">
+								<li class="calculator__themes-item">
+									<input
+										type="radio"
+										id="dark"
+										name="theme"
+										data-value="dark"
+										checked
+									/>
+									<label for="dark">Тёмная тема</label>
+								</li>
+								<li class="calculator__themes-item">
+									<input
+										type="radio"
+										id="light"
+										name="theme"
+										data-value="light"
+									/>
+									<label for="light">Светлая тема</label>
+								</li>
+							</ul>
+							<button class="calculator__settings-button" data-action="add">
+								Добавить тему +
+							</button>
+						</section>
+					</div>
 				</div>
 			</section>
 		</main>
