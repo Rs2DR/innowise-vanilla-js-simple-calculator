@@ -89,11 +89,10 @@ export class Calculator {
 		const ops = [];
 		const precedence = { '+': 1, '-': 1, '*': 2, '/': 2, '%': 2 };
 
-		const applyOp = (op, b, a) => {
+		const applyOp = (operator, b, a) => {
 			a = parseFloat(a);
 			b = parseFloat(b);
-
-			switch (op) {
+			switch (operator) {
 				case '+':
 					return a + b;
 				case '-':
@@ -101,41 +100,56 @@ export class Calculator {
 				case '*':
 					return a * b;
 				case '/':
-					return a / b;
+					return b === 0 ? NaN : a / b;
 				case '%':
 					return (a * b) / 100;
+				default:
+					return 0;
 			}
 		};
 
 		for (let i = 0; i < tokens.length; i++) {
-			const token = tokens[i];
+			let token = tokens[i];
+
+			if (token.startsWith('(-') && token.endsWith(')')) {
+				token = `-${token.slice(2, -1)}`;
+			}
+
+			if (token === '-' && i === 0) {
+				const next = tokens[i + 1];
+				let negToken = next;
+
+				if (!isNaN(negToken)) {
+					values.push(`-${parseFloat(negToken)}`);
+					i++;
+					continue;
+				}
+			}
 
 			if (!isNaN(token)) {
 				values.push(token);
-			} else if (token === '(') {
-				ops.push(token);
-			} else if (token === ')') {
-				while (ops.length && ops[ops.length - 1] !== '(') {
-					values.push(applyOp(ops.pop(), values.pop(), values.pop()));
-				}
-				ops.pop();
-			} else {
+			} else if ('+-*/%'.includes(token)) {
 				while (
 					ops.length &&
-					ops[ops.length - 1] !== '(' &&
 					precedence[ops[ops.length - 1]] >= precedence[token]
 				) {
-					values.push(applyOp(ops.pop(), values.pop(), values.pop()));
+					const op = ops.pop();
+					const val2 = values.pop();
+					const val1 = values.pop();
+					values.push(applyOp(op, val2, val1));
 				}
 				ops.push(token);
 			}
 		}
 
 		while (ops.length) {
-			values.push(applyOp(ops.pop(), values.pop(), values.pop()));
+			const op = ops.pop();
+			const val2 = values.pop();
+			const val1 = values.pop();
+			values.push(applyOp(op, val2, val1));
 		}
 
-		return values[0];
+		return values.pop();
 	}
 
 	tokenize(expr) {
@@ -147,6 +161,13 @@ export class Calculator {
 
 			if ('0123456789.'.includes(char)) {
 				numberBuffer += char;
+			} else if (char === 'e' && numberBuffer !== '') {
+				numberBuffer += char;
+
+				if (expr[i + 1] === '+' || expr[i + 1] === '-') {
+					numberBuffer += expr[i + 1];
+					i++;
+				}
 			} else if (char === '(') {
 				if (numberBuffer) {
 					tokens.push(numberBuffer);
@@ -154,17 +175,14 @@ export class Calculator {
 				}
 
 				let inner = '';
-
 				while (i < expr.length && expr[i] !== ')') {
 					inner += expr[i];
 					i++;
 				}
-
 				inner += expr[i];
-
 				tokens.push(inner);
 				numberBuffer = '';
-			} else if ('+-*/'.includes(char)) {
+			} else if ('+-*/%'.includes(char)) {
 				if (numberBuffer) {
 					tokens.push(numberBuffer);
 					numberBuffer = '';
@@ -174,6 +192,8 @@ export class Calculator {
 		}
 
 		if (numberBuffer) tokens.push(numberBuffer);
+
+		console.log(tokens);
 		return tokens;
 	}
 }
