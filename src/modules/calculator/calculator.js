@@ -63,14 +63,6 @@ export class Calculator {
 		}
 	}
 
-	backspace() {
-		if (this.displayExpression.length > 1) {
-			this.displayExpression = this.displayExpression.slice(0, -1);
-		} else {
-			this.displayExpression = '0';
-		}
-	}
-
 	evaluate() {
 		try {
 			this.prevExpression = this.displayExpression;

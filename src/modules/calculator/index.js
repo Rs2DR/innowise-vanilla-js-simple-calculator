@@ -3,6 +3,7 @@ import { Calculator } from './calculator.js';
 const calc = new Calculator();
 const displayExp = document.querySelector('.calculator__expression');
 const displayRes = document.querySelector('.calculator__result');
+const clearBtn = document.querySelector('[data-action="clear"]');
 
 document.querySelectorAll('.calculator__button').forEach(btn => {
 	btn.addEventListener('click', () => {
@@ -32,5 +33,12 @@ document.querySelectorAll('.calculator__button').forEach(btn => {
 
 		displayExp.textContent = calc.prevExpression;
 		displayRes.textContent = calc.displayExpression;
+		console.log(clearBtn.textContent);
+
+		if (calc.displayExpression !== '0' || calc.prevExpression) {
+			clearBtn.textContent = 'C';
+		} else {
+			clearBtn.textContent = 'AC';
+		}
 	});
 });
