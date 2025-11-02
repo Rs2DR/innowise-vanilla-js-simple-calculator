@@ -3,6 +3,7 @@
 	border-radius: 10px;
 	border: 1px solid var(--border-color);
 	background-color: var(--bg-calculator-color);
+	overflow: hidden;
 }
 
 .calculator__body {
@@ -14,11 +15,20 @@
 
 .calculator__overlay {
 	position: absolute;
-	background: rgb(255, 255, 255, 0.6);
+	background: rgb(255, 255, 255, 0.4);
+	backdrop-filter: blur(4px);
 	width: 100%;
 	height: 100%;
-	left: 0;
-	top: 0;
+	inset: 0;
 	z-index: 1000;
 	border-radius: 10px;
+	touch-action: none;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.calculator__overlay.open {
+	opacity: 1;
+	pointer-events: all;
 }
