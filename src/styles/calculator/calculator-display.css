@@ -2,7 +2,7 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	background-color: var(--bg-calculator-color);
+	background-color: transparent;
 	justify-content: center;
 	align-items: flex-end;
 }
@@ -27,7 +27,7 @@
 	width: 0.8rem;
 	background: linear-gradient(
 		to right,
-		var(--bg-calculator-color),
+		var(--bg-calculator-accent-color),
 		transparent
 	);
 	pointer-events: none;
@@ -41,7 +41,11 @@
 	top: 0;
 	bottom: 0;
 	width: 0.4rem;
-	background: linear-gradient(to left, var(--bg-calculator-color), transparent);
+	background: linear-gradient(
+		to left,
+		var(--bg-calculator-accent-color),
+		transparent
+	);
 	pointer-events: none;
 	z-index: 10;
 }
@@ -62,6 +66,6 @@
 	background-color: transparent;
 	border: none;
 	padding: 0.2rem;
-	color: var(--text-color);
+	color: var(--text-display-primary-color);
 	font-size: 2rem;
 }

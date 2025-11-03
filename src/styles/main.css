@@ -1,13 +1,3 @@
-:root {
-	--bg-operation-button-color: rgb(255, 159, 10);
-	--bg-function-button-color: rgb(100, 100, 100);
-	--bg-key-button-color: rgb(125, 125, 125);
-	--bg-calculator-color: rgb(83, 83, 83);
-	--text-color: rgb(255, 255, 255);
-	--text-muted-color: rgb(255, 255, 255, 0.4);
-	--border-color: rgb(82, 82, 82);
-}
-
 html {
 	font-size: 28px;
 	line-height: 1.15;

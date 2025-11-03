@@ -55,7 +55,7 @@ export class Drawer {
 		}
 	}
 
-	onDragEnd(e) {
+	onDragEnd() {
 		if (!this.isDragging) return;
 		this.isDragging = false;
 

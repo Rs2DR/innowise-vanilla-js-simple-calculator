@@ -12,7 +12,7 @@
 	margin: 0;
 	font-size: 1rem;
 	align-items: flex-start;
-	color: white;
+	color: var(--text-drawer-primary-color);
 	user-select: none;
 }
 
@@ -44,8 +44,8 @@
 .calculator__themes-item label {
 	display: block;
 	padding: 0.4rem 1rem;
-	background-color: var(--bg-calculator-color);
-	color: white;
+	background-color: transparent;
+	color: var(--text-drawer-primary-color);
 	border-radius: 10px;
 	font-size: 0.8rem;
 	cursor: pointer;
@@ -53,25 +53,10 @@
 }
 
 .calculator__themes-item:hover label {
-	background-color: rgb(255, 255, 255, 0.1);
+	background-color: var(--bg-drawer-secondary-color);
 }
 
 .calculator__settings input[type='radio']:checked + label {
-	background-color: rgb(255, 255, 255, 0.6);
-	color: black;
-}
-
-.calculator__settings-button {
-	background-color: rgb(255, 159, 10);
-	padding: 0.4rem 1rem;
-	border-radius: 10px;
-	color: white;
-	cursor: pointer;
-	font-size: 0.8rem;
-	width: 100%;
-	transition: all 0.3s ease;
-}
-
-.calculator__settings-button:hover {
-	opacity: 0.85;
+	background-color: var(--bg-drawer-primary-color);
+	color: var(--text-drawer-secondary-color);
 }

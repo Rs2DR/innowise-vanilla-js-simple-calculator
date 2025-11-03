@@ -3,8 +3,8 @@
 	height: 3rem;
 	font-size: 1.2rem;
 	cursor: pointer;
-	background-color: var(--bg-key-button-color);
-	color: var(--text-color);
+	background-color: var(--bg-button-primary-color);
+	color: var(--text-button-primary-color);
 	transition: all 0.2s ease;
 }
 
@@ -17,11 +17,12 @@
 }
 
 .calculator__button--function {
-	background-color: var(--bg-function-button-color);
+	background-color: var(--bg-button-secondary-color);
 }
 
 .calculator__button--operator {
-	background-color: var(--bg-operation-button-color);
+	background-color: var(--bg-button-accent-color);
+	color: var(--text-button-secondary-color);
 }
 
 .calculator__button--zero {
