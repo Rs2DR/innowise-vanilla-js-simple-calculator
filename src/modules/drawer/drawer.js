@@ -11,12 +11,15 @@ export class Drawer {
 
 	open() {
 		this.overlay.classList.add('open');
+		this.toggleBtn.classList.add('open');
 	}
 
 	close() {
 		this.drawer.style.transform = 'translateY(100%)';
+		this.drawer.style.transition = 'transform 0.3s ease';
 		setTimeout(() => {
 			this.overlay.classList.remove('open');
+			this.toggleBtn.classList.remove('open');
 			this.drawer.style.transform = '';
 		}, 200);
 	}
@@ -55,8 +58,6 @@ export class Drawer {
 	onDragEnd(e) {
 		if (!this.isDragging) return;
 		this.isDragging = false;
-		this.drawer.style.transition = 'transform 0.3s ease';
-		this.overlay.style.transition = 'opacity 0.3s ease';
 
 		const diff = this.currentY - this.startY;
 		const threshold = 140;

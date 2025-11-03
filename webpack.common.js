@@ -7,6 +7,7 @@ export default {
 		filename: 'bundle.js',
 		path: path.resolve('dist'),
 		clean: true,
+		assetModuleFilename: '[path][name][ext]',
 	},
 	plugins: [
 		new HtmlWebpackPlugin({
@@ -20,6 +21,17 @@ export default {
 				test: /\.js$/,
 				exclude: /node_modules/,
 				use: 'babel-loader',
+			},
+			{
+				test: /\.html$/i,
+				loader: 'html-loader',
+			},
+			{
+				test: /\.(png|jpe?g|gif|svg|webp)$/i,
+				type: 'asset/resource',
+				generator: {
+					filename: 'icons/[name][hash][ext][query]',
+				},
 			},
 		],
 	},

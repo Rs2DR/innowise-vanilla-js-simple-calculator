@@ -44,15 +44,21 @@
 .calculator__themes-item label {
 	display: block;
 	padding: 0.4rem 1rem;
-	background-color: #e0e0e0;
+	background-color: var(--bg-calculator-color);
+	color: white;
 	border-radius: 10px;
 	font-size: 0.8rem;
 	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.calculator__themes-item:hover label {
+	background-color: rgb(255, 255, 255, 0.1);
 }
 
 .calculator__settings input[type='radio']:checked + label {
-	background-color: #007bff;
-	color: white;
+	background-color: rgb(255, 255, 255, 0.6);
+	color: black;
 }
 
 .calculator__settings-button {
@@ -63,4 +69,9 @@
 	cursor: pointer;
 	font-size: 0.8rem;
 	width: 100%;
+	transition: all 0.3s ease;
+}
+
+.calculator__settings-button:hover {
+	opacity: 0.85;
 }
