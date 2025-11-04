@@ -17,7 +17,7 @@ export default {
 		}),
 
 		new FaviconsWebpackPlugin({
-			logo: './src/assets/favicon/favicon.svg',
+			logo: './src/assets/favicon/favicon.png',
 			cache: true,
 			inject: true,
 			favicons: {
