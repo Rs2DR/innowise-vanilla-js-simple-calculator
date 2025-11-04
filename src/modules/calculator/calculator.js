@@ -77,12 +77,21 @@ export class Calculator {
 		}
 	}
 
+	round(result) {
+		if (result.includes('.')) {
+			const [intPart, decPart] = result.split('.');
+			result = `${intPart}.${decPart.slice(0, 4).replace(/0+$/, '')}`;
+		}
+
+		return result;
+	}
+
 	evaluate() {
 		try {
 			this.prevExpression = this.displayExpression;
-			this.displayExpression = this.calculate(
-				this.displayExpression,
-			).toString();
+			this.displayExpression = this.round(
+				this.calculate(this.displayExpression).toString(),
+			);
 		} catch {
 			this.displayExpression = 'Error';
 			this.prevExpression = '';
