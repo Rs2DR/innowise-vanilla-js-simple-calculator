@@ -7,17 +7,20 @@ export class Drawer {
 		this.drawer = drawerContainer;
 		this.handle = drawerHandle;
 		this.toggleBtn = drawerToggleBtn;
+		this.init();
 	}
 
 	init() {
 		this.toggleBtn.addEventListener('click', this.open.bind(this));
 		this.overlay.addEventListener('click', this.outsideClick.bind(this));
 
-		this.handle.addEventListener('touchstart', this.onDragStart.bind(this));
+		[this.handle, this.drawer].forEach(el => {
+			el.addEventListener('touchstart', this.onDragStart.bind(this));
+			el.addEventListener('mousedown', this.onDragStart.bind(this));
+		});
+
 		window.addEventListener('touchmove', this.onDragMove.bind(this));
 		window.addEventListener('touchend', this.onDragEnd.bind(this));
-
-		this.handle.addEventListener('mousedown', this.onDragStart.bind(this));
 		window.addEventListener('mousemove', this.onDragMove.bind(this));
 		window.addEventListener('mouseup', this.onDragEnd.bind(this));
 	}
@@ -42,6 +45,8 @@ export class Drawer {
 	}
 
 	onDragStart(e) {
+		if (e.target.closest('[data-no-drag]')) return;
+
 		this.isDragging = true;
 		this.drawer.style.transition = 'none';
 		if (e.type === 'touchstart') {

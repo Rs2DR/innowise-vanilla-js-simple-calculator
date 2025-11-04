@@ -1,3 +1,4 @@
+import FaviconsWebpackPlugin from 'favicons-webpack-plugin';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import path from 'path';
 
@@ -13,6 +14,25 @@ export default {
 		new HtmlWebpackPlugin({
 			template: './src/index.html',
 			title: 'Innowise simple calculator',
+		}),
+
+		new FaviconsWebpackPlugin({
+			logo: './src/assets/favicon/favicon.svg',
+			cache: true,
+			inject: true,
+			favicons: {
+				appName: 'Innowise simple calculator',
+				background: '#ffffff',
+				theme_color: '#ffffff',
+				icons: {
+					android: true,
+					appleIcon: true,
+					appleStartup: false,
+					favicons: true,
+					windows: false,
+					yandex: false,
+				},
+			},
 		}),
 	],
 	module: {
