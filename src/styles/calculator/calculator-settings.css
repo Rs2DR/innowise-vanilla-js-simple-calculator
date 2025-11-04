@@ -1,0 +1,58 @@
+.calculator__settings {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+}
+
+.calculator__settings-title {
+	margin: 0;
+	margin-bottom: 0.5rem;
+	font-size: 1rem;
+	align-items: flex-start;
+	color: var(--text-drawer-primary-color);
+	user-select: none;
+}
+
+.calculator__themes-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	width: 100%;
+}
+
+.calculator__themes-item {
+	position: relative;
+}
+
+.calculator__themes-item input[type='radio'] {
+	position: absolute;
+	pointer-events: none;
+	opacity: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.calculator__themes-item label {
+	display: block;
+	padding: 0.4rem 1rem;
+	background-color: transparent;
+	color: var(--text-drawer-primary-color);
+	border-radius: 10px;
+	font-size: 0.8rem;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.calculator__themes-item:hover label {
+	background-color: var(--bg-drawer-secondary-color);
+}
+
+.calculator__settings input[type='radio']:checked + label {
+	background-color: var(--bg-drawer-primary-color);
+	color: var(--text-drawer-secondary-color);
+}
