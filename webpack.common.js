@@ -7,6 +7,7 @@ export default {
 		filename: 'bundle.js',
 		path: path.resolve('dist'),
 		clean: true,
+		assetModuleFilename: '[name][ext]',
 	},
 	plugins: [
 		new HtmlWebpackPlugin({
@@ -20,6 +21,10 @@ export default {
 				test: /\.js$/,
 				exclude: /node_modules/,
 				use: 'babel-loader',
+			},
+			{
+				test: /\.html$/i,
+				loader: 'html-loader',
 			},
 		],
 	},

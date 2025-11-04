@@ -1,11 +1,13 @@
 import { Calculator } from './calculator.js';
 
-const calc = new Calculator();
 const displayExp = document.querySelector('.calculator__expression');
 const displayRes = document.querySelector('.calculator__result');
 const clearBtn = document.querySelector('[data-action="clear"]');
+const buttons = document.querySelectorAll('.calculator__button');
 
-document.querySelectorAll('.calculator__button').forEach(btn => {
+const calc = new Calculator();
+
+buttons.forEach(btn => {
 	btn.addEventListener('click', () => {
 		const value = btn.dataset.value;
 		const operator = btn.dataset.operator;
@@ -33,7 +35,9 @@ document.querySelectorAll('.calculator__button').forEach(btn => {
 
 		displayExp.textContent = calc.prevExpression;
 		displayRes.textContent = calc.displayExpression;
-		console.log(clearBtn.textContent);
+
+		displayRes.scrollLeft = displayRes.scrollWidth;
+		displayExp.scrollLeft = displayExp.scrollWidth;
 
 		if (calc.displayExpression !== '0' || calc.prevExpression) {
 			clearBtn.textContent = 'C';

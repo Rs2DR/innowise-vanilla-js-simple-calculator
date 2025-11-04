@@ -1,0 +1,41 @@
+[data-theme='light'] {
+	--bg-calculator-accent-color: rgb(141, 141, 141);
+
+	--text-display-primary-color: rgb(255, 255, 255);
+
+	--bg-button-accent-color: rgb(255, 123, 14);
+	--bg-button-primary-color: rgb(226, 226, 226);
+	--bg-button-secondary-color: rgb(190, 187, 187);
+
+	--text-button-primary-color: rgba(85, 85, 85, 0.795);
+	--text-button-secondary-color: rgb(255, 255, 255);
+
+	--bg-drawer-accent-color: rgb(235, 235, 235);
+	--bg-drawer-primary-color: rgba(139, 139, 139, 0.815);
+	--bg-drawer-secondary-color: rgba(204, 202, 202, 0.781);
+	--text-drawer-primary-color: rgba(37, 37, 37, 0.925);
+	--text-drawer-secondary-color: rgb(255, 255, 255);
+
+	--text-muted-color: rgb(255, 255, 255, 0.4);
+}
+
+[data-theme='dark'] {
+	--bg-calculator-accent-color: rgb(83, 83, 83);
+
+	--text-display-primary-color: rgb(255, 255, 255);
+
+	--bg-button-accent-color: rgb(255, 159, 10);
+	--bg-button-primary-color: rgb(125, 125, 125);
+	--bg-button-secondary-color: rgb(100, 100, 100);
+
+	--text-button-primary-color: rgb(255, 255, 255);
+	--text-button-secondary-color: rgb(255, 255, 255);
+
+	--bg-drawer-accent-color: rgb(83, 83, 83);
+	--bg-drawer-primary-color: rgb(255, 255, 255, 0.8);
+	--bg-drawer-secondary-color: rgb(100, 100, 100);
+	--text-drawer-primary-color: rgb(255, 255, 255);
+	--text-drawer-secondary-color: rgb(0, 0, 0);
+
+	--text-muted-color: rgb(255, 255, 255, 0.4);
+}
