@@ -7,6 +7,7 @@ export class Drawer {
 		this.drawer = drawerContainer;
 		this.handle = drawerHandle;
 		this.toggleBtn = drawerToggleBtn;
+		this.init();
 	}
 
 	init() {

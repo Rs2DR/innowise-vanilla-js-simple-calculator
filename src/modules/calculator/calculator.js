@@ -34,18 +34,32 @@ export class Calculator {
 	}
 
 	toggleSign() {
-		if (this.displayExpression === '0') return;
+		if (!this.displayExpression || this.displayExpression === '0') return;
 
-		const tokens = this.tokenize(this.displayExpression);
+		const tokens = this.tokenize(this.displayExpression.trim());
+		if (tokens.length === 0) return;
+
 		const indexOfLastToken = tokens.length - 1;
-		const lastToken = tokens[indexOfLastToken];
+		let last = tokens[indexOfLastToken];
 
-		if (!lastToken || isNaN(lastToken.replace(/[()]/g, ''))) return;
+		if (!/^\(?-?\d+(?:\.\d+)?\)?$/.test(last)) return;
 
-		if (lastToken.startsWith('(-') && lastToken.endsWith(')')) {
-			tokens[indexOfLastToken] = lastToken.slice(2, -1);
+		const prev = tokens[indexOfLastToken - 1] ?? null;
+
+		if (/^\(-.*\)$/.test(last)) {
+			tokens[indexOfLastToken] = last.slice(2, -1);
+		} else if (indexOfLastToken === 0 && /^-/.test(last)) {
+			tokens[indexOfLastToken] = last.replace(/^-/, '');
+		} else if (indexOfLastToken === 0) {
+			tokens[indexOfLastToken] = `(-${last})`;
+		} else if (prev === '-' && indexOfLastToken - 1 === 0) {
+			tokens[indexOfLastToken - 1] = '';
+		} else if (prev === '-') {
+			tokens[indexOfLastToken - 1] = '+';
+		} else if (prev === '+') {
+			tokens[indexOfLastToken - 1] = '-';
 		} else {
-			tokens[indexOfLastToken] = `(-${lastToken})`;
+			tokens[indexOfLastToken] = `(-${last})`;
 		}
 
 		this.displayExpression = tokens.join('');
