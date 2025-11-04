@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -111,10 +111,20 @@
 									<input
 										class="calculator__themes-input"
 										type="radio"
+										id="default"
+										name="theme"
+										data-value="default"
+										checked
+									/>
+									<label for="default">Автоматически</label>
+								</li>
+								<li class="calculator__themes-item">
+									<input
+										class="calculator__themes-input"
+										type="radio"
 										id="dark"
 										name="theme"
 										data-value="dark"
-										checked
 									/>
 									<label for="dark">Тёмная тема</label>
 								</li>

@@ -1,12 +1,25 @@
 export class Drawer {
-	constructor(overlay, drawer, handle, toggleBtn) {
+	constructor(drawerOverlay, drawerContainer, drawerHandle, drawerToggleBtn) {
 		this.startY = 0;
 		this.currentY = 0;
 		this.isDragging = false;
-		this.overlay = overlay;
-		this.drawer = drawer;
-		this.handle = handle;
-		this.toggleBtn = toggleBtn;
+		this.overlay = drawerOverlay;
+		this.drawer = drawerContainer;
+		this.handle = drawerHandle;
+		this.toggleBtn = drawerToggleBtn;
+	}
+
+	init() {
+		this.toggleBtn.addEventListener('click', this.open.bind(this));
+		this.overlay.addEventListener('click', this.outsideClick.bind(this));
+
+		this.handle.addEventListener('touchstart', this.onDragStart.bind(this));
+		window.addEventListener('touchmove', this.onDragMove.bind(this));
+		window.addEventListener('touchend', this.onDragEnd.bind(this));
+
+		this.handle.addEventListener('mousedown', this.onDragStart.bind(this));
+		window.addEventListener('mousemove', this.onDragMove.bind(this));
+		window.addEventListener('mouseup', this.onDragEnd.bind(this));
 	}
 
 	open() {
@@ -70,17 +83,5 @@ export class Drawer {
 			this.drawer.style.transform = '';
 			this.overlay.style.opacity = '';
 		}
-	}
-	initialization() {
-		this.toggleBtn.addEventListener('click', this.open.bind(this));
-		this.overlay.addEventListener('click', this.outsideClick.bind(this));
-
-		this.handle.addEventListener('touchstart', this.onDragStart.bind(this));
-		window.addEventListener('touchmove', this.onDragMove.bind(this));
-		window.addEventListener('touchend', this.onDragEnd.bind(this));
-
-		this.handle.addEventListener('mousedown', this.onDragStart.bind(this));
-		window.addEventListener('mousemove', this.onDragMove.bind(this));
-		window.addEventListener('mouseup', this.onDragEnd.bind(this));
 	}
 }

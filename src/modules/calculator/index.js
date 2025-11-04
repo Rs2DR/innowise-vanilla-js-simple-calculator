@@ -1,10 +1,11 @@
 import { Calculator } from './calculator.js';
 
-const calc = new Calculator();
 const displayExp = document.querySelector('.calculator__expression');
 const displayRes = document.querySelector('.calculator__result');
 const clearBtn = document.querySelector('[data-action="clear"]');
 const buttons = document.querySelectorAll('.calculator__button');
+
+const calc = new Calculator();
 
 buttons.forEach(btn => {
 	btn.addEventListener('click', () => {
